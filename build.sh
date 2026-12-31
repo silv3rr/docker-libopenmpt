@@ -32,7 +32,7 @@ fi
 
 if [ "$TARGET" = "wasm" ]; then
   docker cp mpt:/src/libopenmpt/bin/libopenmpt.js libopenmpt_wasm.js
-  docker cp mpt:/src/libopenmpt/bin/libopenmpt.js.br libopenmpt_wasm.js
+  docker cp mpt:/src/libopenmpt/bin/libopenmpt.js.br libopenmpt_wasm.js.br
   docker cp mpt:/src/libopenmpt/bin/libopenmpt.wasm libopenmpt.wasm
   docker cp mpt:/src/libopenmpt/bin/libopenmpt.wasm.br libopenmpt.wasm.br
 fi
