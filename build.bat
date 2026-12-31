@@ -2,7 +2,7 @@
 
 REM :: See build.sh header for info
 
-SET VERSION=0.8.4
+SET VERSION=0.8.11
 SET CORES=8
 SET TARGET=wasm
 SET /A CLEANUP=0
@@ -19,7 +19,7 @@ SET /A LOCAL_MINI=0
     --tag emscripten:libopenmpt . || ( echo ERROR: docker build & exit /b 1 )
 )
 
-docker rm mpt & docker create --name mpt emscripten:libopenmpt
+docker rm mpt 2>/dev/null & docker create --name mpt emscripten:libopenmpt
 
 IF "%TARGET%"=="js" (
   docker cp mpt:/src/libopenmpt/bin/libopenmpt.js libopenmpt.js

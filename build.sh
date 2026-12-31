@@ -1,6 +1,6 @@
 #!/bin/bash -x
 
-VERSION=0.8.4           # libopenmpt version
+VERSION=0.8.11           # libopenmpt version
 CORES=8                 # use <num> cpu cores to compile, change to match your cpu (default=8)
 CLEANUP=0               # set to 1 to remove docker container and images (default=0)
 LOCAL_MINI=0            # run minify/brotli locally(0) or in container(1) (default=0)
@@ -22,7 +22,7 @@ if [ "${REBUILD:-1}" -eq 1 ];then
     --tag emscripten:libopenmpt . || { echo "ERROR: docker build"; exit 1; }
 fi
 
-docker rm mpt || true; docker create --name mpt emscripten:libopenmpt
+docker rm mpt 2>/dev/null || true; docker create --name mpt emscripten:libopenmpt
 
 if [ "$TARGET" = "js" ]; then
   docker cp mpt:/src/libopenmpt/bin/libopenmpt.js libopenmpt.js
